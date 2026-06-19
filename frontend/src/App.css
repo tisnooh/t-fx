@@ -1,0 +1,6 @@
+/* App-specific styles intentionally kept minimal - main styling lives in index.css */
+.App {
+    min-height: 100vh;
+    background-color: #030712;
+    color: #F8FAFC;
+}

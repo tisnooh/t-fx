@@ -1,0 +1,46 @@
+{
+  "summary": "First-run frontend-only e2e test of the t_fx one-page marketing site. Verified all testids, sections, content, anchor navigation, pricing placeholder hrefs, FAQ accordion, mobile responsive (375px), and forbidden-phrase compliance. All checks passed with zero console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "checks_executed": {
+    "page_load": "OK - tfx-landing visible, 0 console errors, 0 pageerrors",
+    "brand_name": "OK - 't_fx' present everywhere. No occurrences of standalone 'tfx', 'TFX', 't-fx' or 'PipsEvo' detected via regex word-boundary scan",
+    "forbidden_phrases": "OK - None of ['copie mes trades', 'deviens rentable', 'signaux garantis', 'passe ta prop firm', 'gains garantis', 'argent facile', 'rentabilité garantie'] found",
+    "mentorat_coaching_context": "OK - Only appears in negation contexts: 'Tu cherches du mentorat privé' (forwho-no), 'Pas de mentorat privé' (transparency), 'Est-ce qu'il y a du mentorat ?' (FAQ with negation answer mentioning 'pas de coaching privé')",
+    "placeholder_constants_not_leaked": "OK - 'TELEGRAM_PUBLIC_URL', 'PAYMENT_BETA_URL', 'PAYMENT_PREMIUM_URL', 'CONTACT_URL' not present in rendered text",
+    "header_nav_desktop": "OK - nav-hero, nav-indicateur, nav-pricing, nav-methode, nav-faq all visible; Telegram gratuit + Rejoindre Premium buttons present",
+    "hero_section": "OK - hero-title 't_fx', hero-badge 'SMC/ICT · Forex & indices · TradingView', hero-cta-telegram, hero-cta-premium, hero-mockup all rendered",
+    "problem_cards": "OK - problem-card-0..3 all visible",
+    "solution_cards": "OK - solution-card-0..3 all visible",
+    "indicator_section": "OK - indicator-feature-0..7 all visible; indicator-note exact text 'Ce n'est pas un robot de trading. C'est un outil d'aide à l'analyse.'",
+    "method_section": "OK - method-step-0..4 all visible",
+    "pricing_section": "OK - 3 plans (pricing-free, pricing-beta, pricing-premium) with prices 0€, 19€, 29€; badge '20 premiers membres' visible (CSS-uppercased to '20 PREMIERS MEMBRES'); all 3 CTAs (pricing-free-cta, pricing-beta-cta, pricing-premium-cta) have href='#'",
+    "forwho_section": "OK - forwho-yes and forwho-no both visible",
+    "how_it_works": "OK - how-step-0..4 all visible",
+    "transparency": "OK - transparency-card-0..2 all visible",
+    "faq": "OK - 8 faq-toggle-0..7 visible; accordion single-open behavior verified (clicked toggle-2 then toggle-3, previous collapsed)",
+    "risk_section": "OK - risk-section visible, contains 'Avertissement' and 'risque de perte en capital'",
+    "final_cta": "OK - finalcta-telegram, finalcta-premium visible",
+    "footer": "OK - footer with logo, copyright '© 2026 t_fx', and 5 nav links",
+    "anchor_navigation": "OK - clicking nav-pricing scrolled pricing-section to top (y=0.125)",
+    "mobile_responsive_375": "OK - no horizontal overflow (scrollWidth=375, innerWidth=375), mobile-menu toggle opens/closes, mobile-nav-* visible, pricing cards stack vertically (beta.y > free.y by 454px), hero stacks vertically"
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: PricingSection.jsx line 104 has duplicate width/height utilities ('w-4.5 h-4.5 w-[18px] h-[18px]') — 'w-4.5 h-4.5' are invalid Tailwind classes and could be removed for cleanliness",
+    "Minor: Footer.jsx 'Avertissement risque' link points to '#hero' which is not the risk-section; should likely target '#risk' (risk-section needs an id='risk' or similar) for proper anchor behavior — currently scrolls to top instead of the risk warning"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100%"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Frontend marketing site fully verified on desktop (1920x1080) and mobile (375x844). Only two minor code-quality observations (invalid Tailwind class duplication in PricingSection PlanCard checkmark span; 'Avertissement risque' footer link target). All required testids present, all CTAs link to '#' placeholders as specified, no console errors, accordion + smooth-scroll work, no forbidden phrases.",
+  "rca of the issue": "No bugs to RCA — all functional and content requirements satisfied."
+}
