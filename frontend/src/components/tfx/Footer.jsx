@@ -6,7 +6,7 @@ const LINKS = [
   { label: "Telegram gratuit", href: TELEGRAM_PUBLIC_URL, external: true },
   { label: "Premium", href: "#pricing", external: false },
   { label: "FAQ", href: "#faq", external: false },
-  { label: "Avertissement risque", href: "#hero", external: false, anchor: true },
+  { label: "Avertissement risque", href: "#risk", external: false },
   { label: "Contact", href: CONTACT_URL, external: true },
 ];
 

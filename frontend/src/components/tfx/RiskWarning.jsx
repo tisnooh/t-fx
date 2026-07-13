@@ -4,7 +4,7 @@ import { AlertTriangle } from "lucide-react";
 
 export default function RiskWarning() {
   return (
-    <section className="relative py-20 lg:py-24" data-testid="risk-section">
+    <section id="risk" className="relative py-20 lg:py-24" data-testid="risk-section">
       <div className="max-w-5xl mx-auto px-5 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 22 }}

@@ -101,7 +101,7 @@ function PlanCard({ plan, index }) {
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-[14px] text-[#E2E8F0]">
             <span
-              className={`mt-0.5 w-4.5 h-4.5 w-[18px] h-[18px] rounded-md grid place-items-center shrink-0 ${
+              className={`mt-0.5 w-[18px] h-[18px] rounded-md grid place-items-center shrink-0 ${
                 isFeatured
                   ? "bg-[#3B82F6]/25 text-[#93C5FD] border border-[rgba(59,130,246,0.5)]"
                   : "bg-[#0B1120] text-[#60A5FA] border border-[rgba(59,130,246,0.3)]"
