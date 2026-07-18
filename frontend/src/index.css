@@ -209,6 +209,12 @@ code, .mono {
 .form-error { color:#fda4af !important; font-size:14px !important; }.form-success { color:#86efac !important; font-size:14px !important; }
 @media (max-width:620px) { .onboarding-preview>div { grid-template-columns:repeat(2,1fr); }.simple-page { padding:18px; }.simple-page section { padding:70px 0; }.simple-page__back { margin-bottom:45px; } }
 
+.tfx-brand { display:inline-flex; align-items:center; gap:9px; color:#f8faff; }
+.tfx-brand__mark { position:relative; display:block; flex:0 0 auto; overflow:hidden; }
+.tfx-brand__mark img { position:absolute; max-width:none; object-fit:contain; }
+.tfx-brand__wordmark { font-size:19px; font-weight:600; line-height:1; letter-spacing:-.025em; }
+.tfx-brand__wordmark span { color:#3b82f6; }
+
 .legal-page { min-height:100vh; padding:28px; background:radial-gradient(circle at 90% 0,rgba(59,130,246,.13),transparent 30%),#030712; color:#f8faff; }
 .legal-page__header { max-width:1180px; margin:0 auto; }
 .legal-document { max-width:900px; margin:0 auto; padding:86px 0 110px; }
