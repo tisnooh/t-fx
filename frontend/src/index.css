@@ -215,6 +215,26 @@ code, .mono {
 .market-chart__markets button:hover,.market-chart__markets button.is-active { color:#e8f0ff; border-color:rgba(96,165,250,.55); background:rgba(37,99,235,.17); }
 .market-chart__markets button:focus-visible { outline:2px solid #60a5fa; outline-offset:2px; }
 .market-chart__notice { margin:0; padding:9px 15px; border-top:1px solid rgba(148,163,184,.08); color:#71809c; font:500 9px/1.5 'JetBrains Mono',monospace; }
+.market-chart__body { grid-template-columns:minmax(0,1fr) 205px; }
+.context-level { stroke-width:1; }
+.context-level--daily { stroke:#3b82f6; stroke-dasharray:6 4; }
+.context-level--weekly { stroke:#8b5cf6; }
+.context-level--monthly { stroke:#f59e0b; }
+.context-level--eqh { stroke:#ef4444; stroke-dasharray:2 4; }
+.context-level--eql { stroke:#22c55e; stroke-dasharray:2 4; }
+.context-label,.context-fvg-label { font:600 8px 'JetBrains Mono',monospace; }
+.context-label--daily { fill:#60a5fa; }.context-label--weekly { fill:#a78bfa; }.context-label--monthly { fill:#fbbf24; }.context-label--eqh { fill:#f87171; }.context-label--eql { fill:#4ade80; }
+.context-fvg { stroke-width:1; }
+.context-fvg--bullish { fill:rgba(6,78,59,.62); stroke:#16a34a; }
+.context-fvg--bearish { fill:rgba(127,29,29,.58); stroke:#dc2626; }
+.context-fvg-label--bullish { fill:#22c55e; }.context-fvg-label--bearish { fill:#ef4444; }
+.context-dashboard { padding:0; }
+.context-dashboard__title { display:block; padding:13px 11px; color:#f6f8ff !important; background:rgba(59,130,246,.22); border-bottom:1px solid rgba(96,165,250,.22); text-align:center; font:600 10px 'JetBrains Mono',monospace !important; letter-spacing:.08em; }
+.context-dashboard>div { margin:0; padding:14px 11px; gap:9px; }
+.context-dashboard>div span { max-width:112px; line-height:1.3; }
+.context-dashboard .is-bullish { color:#22c55e; }.context-dashboard .is-bearish { color:#ef4444; }.context-dashboard .is-mixed { color:#a78bfa; }
+@media (max-width:960px) { .market-chart__body { grid-template-columns:minmax(0,1fr) 190px; } }
+@media (max-width:620px) { .market-chart__body { grid-template-columns:1fr; }.context-dashboard { display:block; }.context-dashboard__title { grid-column:auto; }.context-dashboard>div { margin:0; }.market-chart__markets button { padding:6px 8px; } }
 
 @layer base {
     * { @apply border-border; }
