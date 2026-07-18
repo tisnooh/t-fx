@@ -12,9 +12,9 @@ export const siteConfig = {
     "Annulation selon les conditions",
   ],
   proFeatures: [
-    "Indicateur TradingView privé",
+    "Indicateur TradingView privé multi-marchés",
     "Accès Telegram Premium",
-    "Analyses SMC/ICT",
+    "Lecture SMC/ICT adaptable par actif",
     "Scénarios haussiers et baissiers",
     "Guide d’installation et mises à jour",
     "Support selon les conditions",

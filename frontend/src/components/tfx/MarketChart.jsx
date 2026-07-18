@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 const CANDLES = [
   [34, 218, 203, 228, 196], [52, 204, 211, 196, 220], [70, 210, 190, 216, 184],
@@ -18,8 +18,19 @@ const TAB_COPY = {
   scenarios: { eyebrow: "Scénarios", title: "Préparer deux lectures du marché", description: "Un scénario principal, une alternative, une invalidation et un objectif théorique — sans automatiser ta décision." },
 };
 
+const MARKETS = [
+  { id: "forex", label: "Forex", symbol: "EURUSD", timeframe: "H1", price: "1.0842", context: "Session 24/5" },
+  { id: "indices", label: "Indices", symbol: "NASDAQ", timeframe: "H1", price: "19 124", context: "Indice US" },
+  { id: "crypto", label: "Crypto", symbol: "BTCUSD", timeframe: "H4", price: "67 820", context: "Marché 24/7" },
+  { id: "actions", label: "Actions", symbol: "AAPL", timeframe: "D1", price: "224.31", context: "Action US" },
+  { id: "metaux", label: "Métaux", symbol: "XAUUSD", timeframe: "H1", price: "2 341", context: "Or spot" },
+  { id: "futures", label: "Futures", symbol: "NQ1!", timeframe: "H1", price: "19 086", context: "Contrat CME" },
+];
+
 export default function MarketChart({ activeTab = "structure", hero = false }) {
   const chartRef = useRef(null);
+  const [marketIndex, setMarketIndex] = useState(0);
+  const selectedMarket = MARKETS[marketIndex];
   const content = TAB_COPY[activeTab];
   const active = useMemo(() => ({
     structure: activeTab === "structure" || activeTab === "scenarios",
@@ -27,6 +38,12 @@ export default function MarketChart({ activeTab = "structure", hero = false }) {
     liquidity: activeTab === "liquidity" || activeTab === "scenarios",
     orderBlock: activeTab === "orderBlock" || activeTab === "scenarios",
   }), [activeTab]);
+
+  useEffect(() => {
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const interval = window.setInterval(() => setMarketIndex((current) => (current + 1) % MARKETS.length), 3600);
+    return () => window.clearInterval(interval);
+  }, [hero]);
 
   useEffect(() => {
     if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -55,14 +72,21 @@ export default function MarketChart({ activeTab = "structure", hero = false }) {
 
   return (
     <div ref={chartRef} className={`market-chart ${hero ? "market-chart--hero" : ""}`} aria-label="Interface de démonstration t_fx">
+      <div className="market-chart__markets" role="group" aria-label="Choisir un exemple de marché">
+        {MARKETS.map((market, index) => (
+          <button key={market.id} type="button" className={index === marketIndex ? "is-active" : ""} onClick={() => setMarketIndex(index)} aria-pressed={index === marketIndex}>
+            {market.label}
+          </button>
+        ))}
+      </div>
       <div className="market-chart__bar">
         <div className="market-chart__window"><i /><i /><i /></div>
-        <span className="market-chart__asset">EURUSD <b>•</b> H1</span>
+        <span className="market-chart__asset">{selectedMarket.symbol} <b>•</b> {selectedMarket.timeframe}</span>
         <span className="market-chart__demo">Interface de démonstration</span>
       </div>
       <div className="market-chart__body">
         <div className="market-chart__canvas">
-          <svg viewBox="0 0 430 270" role="img" aria-label="Graphique de démonstration EURUSD avec structure, FVG et order block">
+          <svg viewBox="0 0 430 270" role="img" aria-label={`Graphique de démonstration ${selectedMarket.symbol} avec structure, FVG et order block`}>
             <defs>
               <linearGradient id="fvg-area" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#3b82f6" stopOpacity=".42"/><stop offset="1" stopColor="#3b82f6" stopOpacity=".04"/></linearGradient>
               <linearGradient id="ob-area" x1="0" x2="1" y1="0" y2="0"><stop stopColor="#7c3aed" stopOpacity=".34"/><stop offset="1" stopColor="#7c3aed" stopOpacity=".07"/></linearGradient>
@@ -105,18 +129,19 @@ export default function MarketChart({ activeTab = "structure", hero = false }) {
               <text x="365" y="177" className="chart-label chart-label--red">Invalidation</text>
               <text x="288" y="119" className="chart-label chart-label--blue">Entry Zone</text>
             </g>
-            <g data-price-dot><rect x="378" y="72" width="37" height="15" rx="3" className="chart-price" /><text x="396" y="83" textAnchor="middle" className="chart-price-text">1.0842</text></g>
+            <g data-price-dot><rect x="374" y="72" width="42" height="15" rx="3" className="chart-price" /><text x="395" y="83" textAnchor="middle" className="chart-price-text">{selectedMarket.price}</text></g>
           </svg>
         </div>
         <aside className="market-chart__panel" data-chart-panel>
           <span className="eyebrow">t_fx / dashboard</span>
           <div><span>Bias</span><strong>Haussier</strong></div>
           <div><span>Zone</span><strong>Discount</strong></div>
-          <div><span>Session</span><strong>New York</strong></div>
+          <div><span>Contexte</span><strong>{selectedMarket.context}</strong></div>
           <div><span>Setup</span><strong>En attente</strong></div>
-          <p><i /> Démonstration active</p>
+          <p><i /> Démonstration illustrative</p>
         </aside>
       </div>
+      <p className="market-chart__notice">Même logique visuelle sur plusieurs classes d’actifs. Les prix affichés sont illustratifs.</p>
       {!hero && <div className="market-chart__caption"><span>{content.eyebrow}</span><strong>{content.title}</strong><p>{content.description}</p></div>}
     </div>
   );
