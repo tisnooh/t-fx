@@ -1,0 +1,339 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.13.0
+2 info using node@v24.16.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\utilisateur\.npmrc
+5 silly config load:file:C:\Users\utilisateur\AppData\Roaming\npm\etc\npmrc
+6 verbose title npm exec create-video@latest --yes --blank --no-tailwind tfx-demo-video
+7 verbose argv "exec" "--" "create-video@latest" "--yes" "--blank" "--no-tailwind" "tfx-demo-video"
+8 verbose logfile logs-max:10 dir:C:\Users\utilisateur\Documents\Codex\2026-07-13\ana\work\t_fx\.npm-cache\_logs\2026-08-19T16_47_39_469Z-
+9 verbose logfile C:\Users\utilisateur\Documents\Codex\2026-07-13\ana\work\t_fx\.npm-cache\_logs\2026-08-19T16_47_39_469Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:2020605952 maxSize:505151488 maxEntrySize:252575744
+12 http fetch GET 200 https://registry.npmjs.org/npm 280ms
+13 http fetch GET 200 https://registry.npmjs.org/create-video 371ms (cache miss)
+14 silly packumentCache heap:2020605952 maxSize:505151488 maxEntrySize:252575744
+15 silly packumentCache heap:2020605952 maxSize:505151488 maxEntrySize:252575744
+16 warn exec The following package was not found and will be installed: create-video@4.0.513
+17 silly idealTree buildDeps
+18 silly fetch manifest create-video@4.0.513
+19 silly packumentCache full:https://registry.npmjs.org/create-video cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/create-video 405ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/create-video set size:undefined disposed:false
+22 silly placeDep ROOT create-video@4.0.513 OK for:  want: 4.0.513
+23 silly fetch manifest chalk@4.1.2
+24 silly packumentCache full:https://registry.npmjs.org/chalk cache-miss
+25 silly fetch manifest execa@5.1.1
+26 silly packumentCache full:https://registry.npmjs.org/execa cache-miss
+27 silly fetch manifest minimist@1.2.6
+28 silly packumentCache full:https://registry.npmjs.org/minimist cache-miss
+29 http fetch GET 200 https://registry.npmjs.org/chalk 51ms (cache miss)
+30 silly packumentCache full:https://registry.npmjs.org/chalk set size:undefined disposed:false
+31 silly fetch manifest prompts@2.4.2
+32 silly packumentCache full:https://registry.npmjs.org/prompts cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/execa 56ms (cache miss)
+34 silly packumentCache full:https://registry.npmjs.org/execa set size:undefined disposed:false
+35 silly fetch manifest tar@7.5.21
+36 silly packumentCache full:https://registry.npmjs.org/tar cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/minimist 189ms (cache miss)
+38 silly packumentCache full:https://registry.npmjs.org/minimist set size:undefined disposed:false
+39 http fetch GET 200 https://registry.npmjs.org/prompts 136ms (cache miss)
+40 silly packumentCache full:https://registry.npmjs.org/prompts set size:undefined disposed:false
+41 http fetch GET 200 https://registry.npmjs.org/tar 135ms (cache miss)
+42 silly packumentCache full:https://registry.npmjs.org/tar set size:undefined disposed:false
+43 silly placeDep ROOT chalk@4.1.2 OK for: create-video@4.0.513 want: 4.1.2
+44 silly placeDep ROOT execa@5.1.1 OK for: create-video@4.0.513 want: 5.1.1
+45 silly placeDep ROOT minimist@1.2.6 OK for: create-video@4.0.513 want: 1.2.6
+46 silly placeDep ROOT prompts@2.4.2 OK for: create-video@4.0.513 want: 2.4.2
+47 silly placeDep ROOT tar@7.5.21 OK for: create-video@4.0.513 want: 7.5.21
+48 silly fetch manifest ansi-styles@^4.1.0
+49 silly packumentCache full:https://registry.npmjs.org/ansi-styles cache-miss
+50 silly fetch manifest supports-color@^7.1.0
+51 silly packumentCache full:https://registry.npmjs.org/supports-color cache-miss
+52 silly fetch manifest onetime@^5.1.2
+53 silly packumentCache full:https://registry.npmjs.org/onetime cache-miss
+54 http fetch GET 200 https://registry.npmjs.org/onetime 45ms (cache miss)
+55 silly packumentCache full:https://registry.npmjs.org/onetime set size:undefined disposed:false
+56 silly fetch manifest is-stream@^2.0.0
+57 silly packumentCache full:https://registry.npmjs.org/is-stream cache-miss
+58 http fetch GET 200 https://registry.npmjs.org/ansi-styles 50ms (cache miss)
+59 silly packumentCache full:https://registry.npmjs.org/ansi-styles set size:undefined disposed:false
+60 silly fetch manifest get-stream@^6.0.0
+61 silly packumentCache full:https://registry.npmjs.org/get-stream cache-miss
+62 http fetch GET 200 https://registry.npmjs.org/supports-color 55ms (cache miss)
+63 silly packumentCache full:https://registry.npmjs.org/supports-color set size:undefined disposed:false
+64 silly fetch manifest cross-spawn@^7.0.3
+65 silly packumentCache full:https://registry.npmjs.org/cross-spawn cache-miss
+66 http fetch GET 200 https://registry.npmjs.org/is-stream 44ms (cache miss)
+67 silly packumentCache full:https://registry.npmjs.org/is-stream set size:undefined disposed:false
+68 silly fetch manifest signal-exit@^3.0.3
+69 silly packumentCache full:https://registry.npmjs.org/signal-exit cache-miss
+70 http fetch GET 200 https://registry.npmjs.org/get-stream 44ms (cache miss)
+71 silly packumentCache full:https://registry.npmjs.org/get-stream set size:undefined disposed:false
+72 silly fetch manifest merge-stream@^2.0.0
+73 silly packumentCache full:https://registry.npmjs.org/merge-stream cache-miss
+74 http fetch GET 200 https://registry.npmjs.org/cross-spawn 46ms (cache miss)
+75 silly packumentCache full:https://registry.npmjs.org/cross-spawn set size:undefined disposed:false
+76 silly fetch manifest npm-run-path@^4.0.1
+77 silly packumentCache full:https://registry.npmjs.org/npm-run-path cache-miss
+78 http fetch GET 200 https://registry.npmjs.org/signal-exit 75ms (cache miss)
+79 silly packumentCache full:https://registry.npmjs.org/signal-exit set size:undefined disposed:false
+80 silly fetch manifest human-signals@^2.1.0
+81 silly packumentCache full:https://registry.npmjs.org/human-signals cache-miss
+82 http fetch GET 200 https://registry.npmjs.org/npm-run-path 69ms (cache miss)
+83 silly packumentCache full:https://registry.npmjs.org/npm-run-path set size:undefined disposed:false
+84 silly fetch manifest strip-final-newline@^2.0.0
+85 silly packumentCache full:https://registry.npmjs.org/strip-final-newline cache-miss
+86 http fetch GET 200 https://registry.npmjs.org/merge-stream 79ms (cache miss)
+87 silly packumentCache full:https://registry.npmjs.org/merge-stream set size:undefined disposed:false
+88 silly fetch manifest kleur@^3.0.3
+89 silly packumentCache full:https://registry.npmjs.org/kleur cache-miss
+90 http fetch GET 200 https://registry.npmjs.org/human-signals 46ms (cache miss)
+91 silly packumentCache full:https://registry.npmjs.org/human-signals set size:undefined disposed:false
+92 silly fetch manifest sisteransi@^1.0.5
+93 silly packumentCache full:https://registry.npmjs.org/sisteransi cache-miss
+94 http fetch GET 200 https://registry.npmjs.org/kleur 42ms (cache miss)
+95 silly packumentCache full:https://registry.npmjs.org/kleur set size:undefined disposed:false
+96 silly fetch manifest chownr@^3.0.0
+97 silly packumentCache full:https://registry.npmjs.org/chownr cache-miss
+98 http fetch GET 200 https://registry.npmjs.org/strip-final-newline 47ms (cache miss)
+99 silly packumentCache full:https://registry.npmjs.org/strip-final-newline set size:undefined disposed:false
+100 silly fetch manifest yallist@^5.0.0
+101 silly packumentCache full:https://registry.npmjs.org/yallist cache-miss
+102 http fetch GET 200 https://registry.npmjs.org/sisteransi 43ms (cache miss)
+103 silly packumentCache full:https://registry.npmjs.org/sisteransi set size:undefined disposed:false
+104 silly fetch manifest minipass@^7.1.2
+105 silly packumentCache full:https://registry.npmjs.org/minipass cache-miss
+106 http fetch GET 200 https://registry.npmjs.org/yallist 39ms (cache miss)
+107 silly packumentCache full:https://registry.npmjs.org/yallist set size:undefined disposed:false
+108 silly fetch manifest minizlib@^3.1.0
+109 silly packumentCache full:https://registry.npmjs.org/minizlib cache-miss
+110 http fetch GET 200 https://registry.npmjs.org/chownr 46ms (cache miss)
+111 silly packumentCache full:https://registry.npmjs.org/chownr set size:undefined disposed:false
+112 silly fetch manifest @isaacs/fs-minipass@^4.0.0
+113 silly packumentCache full:https://registry.npmjs.org/@isaacs%2ffs-minipass cache-miss
+114 http fetch GET 200 https://registry.npmjs.org/@isaacs%2ffs-minipass 106ms (cache miss)
+115 silly packumentCache full:https://registry.npmjs.org/@isaacs%2ffs-minipass set size:undefined disposed:false
+116 http fetch GET 200 https://registry.npmjs.org/minizlib 112ms (cache miss)
+117 silly packumentCache full:https://registry.npmjs.org/minizlib set size:undefined disposed:false
+118 http fetch GET 200 https://registry.npmjs.org/minipass 116ms (cache miss)
+119 silly packumentCache full:https://registry.npmjs.org/minipass set size:undefined disposed:false
+120 silly placeDep ROOT ansi-styles@4.3.0 OK for: chalk@4.1.2 want: ^4.1.0
+121 silly placeDep ROOT supports-color@7.2.0 OK for: chalk@4.1.2 want: ^7.1.0
+122 silly fetch manifest color-convert@^2.0.1
+123 silly packumentCache full:https://registry.npmjs.org/color-convert cache-miss
+124 silly fetch manifest has-flag@^4.0.0
+125 silly packumentCache full:https://registry.npmjs.org/has-flag cache-miss
+126 http fetch GET 200 https://registry.npmjs.org/color-convert 39ms (cache miss)
+127 silly packumentCache full:https://registry.npmjs.org/color-convert set size:undefined disposed:false
+128 http fetch GET 200 https://registry.npmjs.org/has-flag 41ms (cache miss)
+129 silly packumentCache full:https://registry.npmjs.org/has-flag set size:undefined disposed:false
+130 silly placeDep ROOT color-convert@2.0.1 OK for: ansi-styles@4.3.0 want: ^2.0.1
+131 silly fetch manifest color-name@~1.1.4
+132 silly packumentCache full:https://registry.npmjs.org/color-name cache-miss
+133 http fetch GET 200 https://registry.npmjs.org/color-name 141ms (cache miss)
+134 silly packumentCache full:https://registry.npmjs.org/color-name set size:undefined disposed:false
+135 silly placeDep ROOT color-name@1.1.4 OK for: color-convert@2.0.1 want: ~1.1.4
+136 silly placeDep ROOT cross-spawn@7.0.6 OK for: execa@5.1.1 want: ^7.0.3
+137 silly placeDep ROOT get-stream@6.0.1 OK for: execa@5.1.1 want: ^6.0.0
+138 silly placeDep ROOT human-signals@2.1.0 OK for: execa@5.1.1 want: ^2.1.0
+139 silly placeDep ROOT is-stream@2.0.1 OK for: execa@5.1.1 want: ^2.0.0
+140 silly placeDep ROOT merge-stream@2.0.0 OK for: execa@5.1.1 want: ^2.0.0
+141 silly placeDep ROOT npm-run-path@4.0.1 OK for: execa@5.1.1 want: ^4.0.1
+142 silly placeDep ROOT onetime@5.1.2 OK for: execa@5.1.1 want: ^5.1.2
+143 silly placeDep ROOT signal-exit@3.0.7 OK for: execa@5.1.1 want: ^3.0.3
+144 silly placeDep ROOT strip-final-newline@2.0.0 OK for: execa@5.1.1 want: ^2.0.0
+145 silly fetch manifest which@^2.0.1
+146 silly packumentCache full:https://registry.npmjs.org/which cache-miss
+147 silly fetch manifest path-key@^3.1.0
+148 silly packumentCache full:https://registry.npmjs.org/path-key cache-miss
+149 silly fetch manifest shebang-command@^2.0.0
+150 silly packumentCache full:https://registry.npmjs.org/shebang-command cache-miss
+151 http fetch GET 200 https://registry.npmjs.org/shebang-command 38ms (cache miss)
+152 silly packumentCache full:https://registry.npmjs.org/shebang-command set size:undefined disposed:false
+153 silly fetch manifest path-key@^3.0.0
+154 silly packumentCache full:https://registry.npmjs.org/path-key cache-miss
+155 http fetch GET 200 https://registry.npmjs.org/path-key 45ms (cache miss)
+156 silly packumentCache full:https://registry.npmjs.org/path-key set size:undefined disposed:false
+157 silly fetch manifest mimic-fn@^2.1.0
+158 silly packumentCache full:https://registry.npmjs.org/mimic-fn cache-miss
+159 http fetch GET 200 https://registry.npmjs.org/which 51ms (cache miss)
+160 silly packumentCache full:https://registry.npmjs.org/which set size:undefined disposed:false
+161 http fetch GET 200 https://registry.npmjs.org/path-key 31ms (cache miss)
+162 silly packumentCache full:https://registry.npmjs.org/path-key set size:undefined disposed:false
+163 http fetch GET 200 https://registry.npmjs.org/mimic-fn 34ms (cache miss)
+164 silly packumentCache full:https://registry.npmjs.org/mimic-fn set size:undefined disposed:false
+165 silly placeDep ROOT path-key@3.1.1 OK for: cross-spawn@7.0.6 want: ^3.1.0
+166 silly placeDep ROOT shebang-command@2.0.0 OK for: cross-spawn@7.0.6 want: ^2.0.0
+167 silly placeDep ROOT which@2.0.2 OK for: cross-spawn@7.0.6 want: ^2.0.1
+168 silly fetch manifest shebang-regex@^3.0.0
+169 silly packumentCache full:https://registry.npmjs.org/shebang-regex cache-miss
+170 silly fetch manifest isexe@^2.0.0
+171 silly packumentCache full:https://registry.npmjs.org/isexe cache-miss
+172 http fetch GET 200 https://registry.npmjs.org/shebang-regex 36ms (cache miss)
+173 silly packumentCache full:https://registry.npmjs.org/shebang-regex set size:undefined disposed:false
+174 http fetch GET 200 https://registry.npmjs.org/isexe 41ms (cache miss)
+175 silly packumentCache full:https://registry.npmjs.org/isexe set size:undefined disposed:false
+176 silly placeDep ROOT mimic-fn@2.1.0 OK for: onetime@5.1.2 want: ^2.1.0
+177 silly placeDep ROOT kleur@3.0.3 OK for: prompts@2.4.2 want: ^3.0.3
+178 silly placeDep ROOT sisteransi@1.0.5 OK for: prompts@2.4.2 want: ^1.0.5
+179 silly placeDep ROOT shebang-regex@3.0.0 OK for: shebang-command@2.0.0 want: ^3.0.0
+180 silly placeDep ROOT has-flag@4.0.0 OK for: supports-color@7.2.0 want: ^4.0.0
+181 silly placeDep ROOT @isaacs/fs-minipass@4.0.1 OK for: tar@7.5.21 want: ^4.0.0
+182 silly placeDep ROOT chownr@3.0.0 OK for: tar@7.5.21 want: ^3.0.0
+183 silly placeDep ROOT minipass@7.1.3 OK for: tar@7.5.21 want: ^7.1.2
+184 silly placeDep ROOT minizlib@3.1.0 OK for: tar@7.5.21 want: ^3.1.0
+185 silly placeDep ROOT yallist@5.0.0 OK for: tar@7.5.21 want: ^5.0.0
+186 silly fetch manifest minipass@^7.0.4
+187 silly packumentCache full:https://registry.npmjs.org/minipass cache-miss
+188 http cache https://registry.npmjs.org/minipass 9ms (cache hit)
+189 silly packumentCache full:https://registry.npmjs.org/minipass set size:276925 disposed:false
+190 silly placeDep ROOT isexe@2.0.0 OK for: which@2.0.2 want: ^2.0.0
+191 silly reify moves {}
+192 silly audit bulk request {
+192 silly audit   'create-video': [ '4.0.513' ],
+192 silly audit   chalk: [ '4.1.2' ],
+192 silly audit   execa: [ '5.1.1' ],
+192 silly audit   minimist: [ '1.2.6' ],
+192 silly audit   prompts: [ '2.4.2' ],
+192 silly audit   tar: [ '7.5.21' ],
+192 silly audit   'ansi-styles': [ '4.3.0' ],
+192 silly audit   'supports-color': [ '7.2.0' ],
+192 silly audit   'color-convert': [ '2.0.1' ],
+192 silly audit   'color-name': [ '1.1.4' ],
+192 silly audit   'cross-spawn': [ '7.0.6' ],
+192 silly audit   'get-stream': [ '6.0.1' ],
+192 silly audit   'human-signals': [ '2.1.0' ],
+192 silly audit   'is-stream': [ '2.0.1' ],
+192 silly audit   'merge-stream': [ '2.0.0' ],
+192 silly audit   'npm-run-path': [ '4.0.1' ],
+192 silly audit   onetime: [ '5.1.2' ],
+192 silly audit   'signal-exit': [ '3.0.7' ],
+192 silly audit   'strip-final-newline': [ '2.0.0' ],
+192 silly audit   'path-key': [ '3.1.1' ],
+192 silly audit   'shebang-command': [ '2.0.0' ],
+192 silly audit   which: [ '2.0.2' ],
+192 silly audit   'mimic-fn': [ '2.1.0' ],
+192 silly audit   kleur: [ '3.0.3' ],
+192 silly audit   sisteransi: [ '1.0.5' ],
+192 silly audit   'shebang-regex': [ '3.0.0' ],
+192 silly audit   'has-flag': [ '4.0.0' ],
+192 silly audit   '@isaacs/fs-minipass': [ '4.0.1' ],
+192 silly audit   chownr: [ '3.0.0' ],
+192 silly audit   minipass: [ '7.1.3' ],
+192 silly audit   minizlib: [ '3.1.0' ],
+192 silly audit   yallist: [ '5.0.0' ],
+192 silly audit   isexe: [ '2.0.0' ]
+192 silly audit }
+193 http cache chownr@https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz 0ms (cache hit)
+194 http cache minipass@https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz 0ms (cache hit)
+195 http cache minizlib@https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz 0ms (cache hit)
+196 http cache @isaacs/fs-minipass@https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz 0ms (cache hit)
+197 http cache isexe@https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz 0ms (cache hit)
+198 http cache shebang-regex@https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz 0ms (cache hit)
+199 http cache has-flag@https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz 0ms (cache hit)
+200 http cache sisteransi@https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz 0ms (cache hit)
+201 http cache kleur@https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz 0ms (cache hit)
+202 http cache path-key@https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz 0ms (cache hit)
+203 http cache mimic-fn@https://registry.npmjs.org/mimic-fn/-/mimic-fn-2.1.0.tgz 0ms (cache hit)
+204 http cache which@https://registry.npmjs.org/which/-/which-2.0.2.tgz 0ms (cache hit)
+205 http cache strip-final-newline@https://registry.npmjs.org/strip-final-newline/-/strip-final-newline-2.0.0.tgz 0ms (cache hit)
+206 http cache shebang-command@https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz 0ms (cache hit)
+207 http cache npm-run-path@https://registry.npmjs.org/npm-run-path/-/npm-run-path-4.0.1.tgz 0ms (cache hit)
+208 http cache signal-exit@https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz 1ms (cache hit)
+209 http cache merge-stream@https://registry.npmjs.org/merge-stream/-/merge-stream-2.0.0.tgz 0ms (cache hit)
+210 http cache human-signals@https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz 0ms (cache hit)
+211 http cache is-stream@https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz 0ms (cache hit)
+212 http cache get-stream@https://registry.npmjs.org/get-stream/-/get-stream-6.0.1.tgz 0ms (cache hit)
+213 http cache cross-spawn@https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz 0ms (cache hit)
+214 http cache color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 0ms (cache hit)
+215 http cache color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 0ms (cache hit)
+216 http cache yallist@https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz 0ms (cache hit)
+217 http cache ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 0ms (cache hit)
+218 http cache tar@https://registry.npmjs.org/tar/-/tar-7.5.21.tgz 0ms (cache hit)
+219 http cache onetime@https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz 0ms (cache hit)
+220 http cache minimist@https://registry.npmjs.org/minimist/-/minimist-1.2.6.tgz 0ms (cache hit)
+221 http cache execa@https://registry.npmjs.org/execa/-/execa-5.1.1.tgz 0ms (cache hit)
+222 http cache chalk@https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz 0ms (cache hit)
+223 http cache supports-color@https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz 0ms (cache hit)
+224 http cache prompts@https://registry.npmjs.org/prompts/-/prompts-2.4.2.tgz 0ms (cache hit)
+225 silly tarball no local data for chownr@https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz. Extracting by manifest.
+226 silly tarball no local data for minipass@https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz. Extracting by manifest.
+227 silly tarball no local data for minizlib@https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz. Extracting by manifest.
+228 silly tarball no local data for @isaacs/fs-minipass@https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz. Extracting by manifest.
+229 silly tarball no local data for isexe@https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz. Extracting by manifest.
+230 silly tarball no local data for shebang-regex@https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz. Extracting by manifest.
+231 silly tarball no local data for has-flag@https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz. Extracting by manifest.
+232 silly tarball no local data for sisteransi@https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz. Extracting by manifest.
+233 silly tarball no local data for kleur@https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz. Extracting by manifest.
+234 silly tarball no local data for path-key@https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz. Extracting by manifest.
+235 silly tarball no local data for mimic-fn@https://registry.npmjs.org/mimic-fn/-/mimic-fn-2.1.0.tgz. Extracting by manifest.
+236 silly tarball no local data for which@https://registry.npmjs.org/which/-/which-2.0.2.tgz. Extracting by manifest.
+237 silly tarball no local data for strip-final-newline@https://registry.npmjs.org/strip-final-newline/-/strip-final-newline-2.0.0.tgz. Extracting by manifest.
+238 silly tarball no local data for shebang-command@https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz. Extracting by manifest.
+239 silly tarball no local data for npm-run-path@https://registry.npmjs.org/npm-run-path/-/npm-run-path-4.0.1.tgz. Extracting by manifest.
+240 silly tarball no local data for signal-exit@https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz. Extracting by manifest.
+241 http cache create-video@https://registry.npmjs.org/create-video/-/create-video-4.0.513.tgz 0ms (cache hit)
+242 silly tarball no local data for merge-stream@https://registry.npmjs.org/merge-stream/-/merge-stream-2.0.0.tgz. Extracting by manifest.
+243 silly tarball no local data for human-signals@https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz. Extracting by manifest.
+244 silly tarball no local data for is-stream@https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz. Extracting by manifest.
+245 silly tarball no local data for get-stream@https://registry.npmjs.org/get-stream/-/get-stream-6.0.1.tgz. Extracting by manifest.
+246 silly tarball no local data for cross-spawn@https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz. Extracting by manifest.
+247 silly tarball no local data for color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz. Extracting by manifest.
+248 silly tarball no local data for color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz. Extracting by manifest.
+249 silly tarball no local data for yallist@https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz. Extracting by manifest.
+250 silly tarball no local data for ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz. Extracting by manifest.
+251 silly tarball no local data for tar@https://registry.npmjs.org/tar/-/tar-7.5.21.tgz. Extracting by manifest.
+252 silly tarball no local data for onetime@https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz. Extracting by manifest.
+253 silly tarball no local data for minimist@https://registry.npmjs.org/minimist/-/minimist-1.2.6.tgz. Extracting by manifest.
+254 silly tarball no local data for execa@https://registry.npmjs.org/execa/-/execa-5.1.1.tgz. Extracting by manifest.
+255 silly tarball no local data for chalk@https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz. Extracting by manifest.
+256 silly tarball no local data for prompts@https://registry.npmjs.org/prompts/-/prompts-2.4.2.tgz. Extracting by manifest.
+257 silly tarball no local data for supports-color@https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz. Extracting by manifest.
+258 silly tarball no local data for create-video@https://registry.npmjs.org/create-video/-/create-video-4.0.513.tgz. Extracting by manifest.
+259 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 328ms
+260 silly audit report {}
+261 http fetch GET 200 https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz 335ms (cache miss)
+262 http fetch GET 200 https://registry.npmjs.org/npm-run-path/-/npm-run-path-4.0.1.tgz 337ms (cache miss)
+263 http fetch GET 200 https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz 364ms (cache miss)
+264 http fetch GET 200 https://registry.npmjs.org/merge-stream/-/merge-stream-2.0.0.tgz 379ms (cache miss)
+265 http fetch GET 200 https://registry.npmjs.org/get-stream/-/get-stream-6.0.1.tgz 396ms (cache miss)
+266 http fetch GET 200 https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz 406ms (cache miss)
+267 http fetch GET 200 https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 399ms (cache miss)
+268 http fetch GET 200 https://registry.npmjs.org/mimic-fn/-/mimic-fn-2.1.0.tgz 409ms (cache miss)
+269 http fetch GET 200 https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz 407ms (cache miss)
+270 http fetch GET 200 https://registry.npmjs.org/strip-final-newline/-/strip-final-newline-2.0.0.tgz 409ms (cache miss)
+271 http fetch GET 200 https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz 405ms (cache miss)
+272 http fetch GET 200 https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz 400ms (cache miss)
+273 http fetch GET 200 https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz 414ms (cache miss)
+274 http fetch GET 200 https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz 415ms (cache miss)
+275 http fetch GET 200 https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 408ms (cache miss)
+276 http fetch GET 200 https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz 417ms (cache miss)
+277 http fetch GET 200 https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz 410ms (cache miss)
+278 http fetch GET 200 https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 431ms (cache miss)
+279 http fetch GET 200 https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz 445ms (cache miss)
+280 http fetch GET 200 https://registry.npmjs.org/which/-/which-2.0.2.tgz 442ms (cache miss)
+281 http fetch GET 200 https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz 473ms (cache miss)
+282 http fetch GET 200 https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz 486ms (cache miss)
+283 http fetch GET 200 https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz 522ms (cache miss)
+284 http fetch GET 200 https://registry.npmjs.org/execa/-/execa-5.1.1.tgz 517ms (cache miss)
+285 http fetch GET 200 https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz 539ms (cache miss)
+286 http fetch GET 200 https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz 560ms (cache miss)
+287 http fetch GET 200 https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz 554ms (cache miss)
+288 http fetch GET 200 https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz 566ms (cache miss)
+289 http fetch GET 200 https://registry.npmjs.org/minimist/-/minimist-1.2.6.tgz 560ms (cache miss)
+290 http fetch GET 200 https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz 600ms (cache miss)
+291 http fetch GET 200 https://registry.npmjs.org/create-video/-/create-video-4.0.513.tgz 633ms (cache miss)
+292 http fetch GET 200 https://registry.npmjs.org/prompts/-/prompts-2.4.2.tgz 729ms (cache miss)
+293 http fetch GET 200 https://registry.npmjs.org/tar/-/tar-7.5.21.tgz 1219ms (cache miss)
+294 verbose cwd C:\Users\utilisateur\Documents\Codex\2026-07-13\ana\work\t_fx
+295 verbose os Windows_NT 10.0.26200
+296 verbose node v24.16.0
+297 verbose npm  v11.13.0
+298 notice
+298 notice New major version of npm available! 11.13.0 -> 12.0.2
+298 notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+298 notice To update run: npm install -g npm@12.0.2
+298 notice  { force: true, Symbol(proc-log.meta): true }
+299 verbose exit 0
+300 info ok

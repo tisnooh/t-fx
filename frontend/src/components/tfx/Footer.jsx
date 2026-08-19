@@ -1,9 +1,10 @@
 import React from "react";
 import Logo from "@/components/tfx/Logo";
-import { TELEGRAM_PUBLIC_URL, PAYMENT_PREMIUM_URL, CONTACT_URL } from "@/lib/tfxLinks";
+import { TELEGRAM_PUBLIC_URL, CONTACT_URL, INSTAGRAM_URL } from "@/lib/tfxLinks";
 
 const LINKS = [
   { label: "Telegram gratuit", href: TELEGRAM_PUBLIC_URL, external: true },
+  { label: "Instagram", href: INSTAGRAM_URL, external: true },
   { label: "Premium", href: "#pricing", external: false },
   { label: "FAQ", href: "#faq", external: false },
   { label: "Avertissement risque", href: "#risk", external: false },
