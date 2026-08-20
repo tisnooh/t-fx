@@ -2,7 +2,7 @@ const readPublicValue = (name, fallback = "") => process.env[name]?.trim() || fa
 
 export const siteConfig = {
   proPrice: readPublicValue("REACT_APP_PRO_PRICE", "29"),
-  proCheckoutUrl: readPublicValue("REACT_APP_PAYMENT_PREMIUM_URL", "/contact?intent=pro"),
+  proCheckoutUrl: readPublicValue("REACT_APP_PAYMENT_PREMIUM_URL", "https://buy.stripe.com/test_fZu6oGfWle95ekteMk8Zq00"),
   telegramUrl: readPublicValue("REACT_APP_TELEGRAM_PUBLIC_URL", "https://t.me/+BBtjMADd5tc0ZGNk"),
   contactUrl: readPublicValue("REACT_APP_CONTACT_URL", "mailto:tisnoohhh@gmail.com"),
   instagramUrl: readPublicValue("REACT_APP_INSTAGRAM_URL", "https://www.instagram.com/t_fx92"),
