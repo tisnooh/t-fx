@@ -1,6 +1,7 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Landing from "@/pages/Landing";
+import Activation from "@/pages/Activation";
 import { ContactPage, InfoPage, ThankYouPage } from "@/pages/InfoPage";
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
           <Route path="/indicator" element={<InfoPage page="indicator" />} />
           <Route path="/pro" element={<InfoPage page="pro" />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
+          <Route path="/activation" element={<Activation />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/legal-notice" element={<InfoPage page="legal-notice" />} />
           <Route path="/terms" element={<InfoPage page="terms" />} />
