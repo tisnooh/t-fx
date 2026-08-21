@@ -4,27 +4,47 @@ import Logo from "@/components/tfx/Logo";
 import { siteConfig } from "@/lib/siteConfig";
 import { trackEvent } from "@/lib/analytics";
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:8000";
+
 export default function Activation() {
   const [form, setForm] = useState({ tradingview: "", email: "", telegram: "" });
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const update = (name) => (event) => setForm({ ...form, [name]: event.target.value });
 
-  const submit = (event) => {
+  const sendByEmailFallback = () => {
+    if (!siteConfig.contactUrl.startsWith("mailto:")) return;
+    const subject = encodeURIComponent(`Activation t_fx Pro — ${form.tradingview}`);
+    const body = encodeURIComponent(
+      `Pseudo TradingView : ${form.tradingview}\nEmail utilisé au paiement : ${form.email}\nPseudo Telegram : ${form.telegram || "(non renseigné)"}`
+    );
+    window.location.assign(`${siteConfig.contactUrl}?subject=${subject}&body=${body}`);
+  };
+
+  const submit = async (event) => {
     event.preventDefault();
     if (!form.tradingview.trim() || !form.email.includes("@")) {
       setError("Indique ton pseudo TradingView exact et l’adresse email utilisée lors du paiement.");
       return;
     }
     setError("");
-    setSent(true);
+    setStatus("sending");
     trackEvent("activation_form_submitted");
-    if (siteConfig.contactUrl.startsWith("mailto:")) {
-      const subject = encodeURIComponent(`Activation t_fx Pro — ${form.tradingview}`);
-      const body = encodeURIComponent(
-        `Pseudo TradingView : ${form.tradingview}\nEmail utilisé au paiement : ${form.email}\nPseudo Telegram : ${form.telegram || "(non renseigné)"}`
-      );
-      window.location.assign(`${siteConfig.contactUrl}?subject=${subject}&body=${body}`);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/activation`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tradingview_username: form.tradingview.trim(),
+          email: form.email.trim(),
+          telegram_username: form.telegram.trim() || null,
+        }),
+      });
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      setStatus("sent");
+    } catch (err) {
+      setStatus("error");
+      sendByEmailFallback();
     }
   };
 
@@ -41,7 +61,7 @@ export default function Activation() {
           TradingView exact ci-dessous pour recevoir ton accès. L’activation est faite manuellement,
           compte quelques heures.
         </p>
-        {!sent ? (
+        {status !== "sent" ? (
           <form className="contact-form" onSubmit={submit} noValidate>
             <label>
               Pseudo TradingView (exact)
@@ -56,14 +76,19 @@ export default function Activation() {
               <input value={form.telegram} onChange={update("telegram")} autoComplete="off" placeholder="ex: @tonpseudo" />
             </label>
             {error && <p className="form-error" role="alert">{error}</p>}
-            <button className="btn btn--primary" type="submit">
-              Envoyer mes informations d’activation <Send size={16} />
+            {status === "error" && (
+              <p className="form-error" role="alert">
+                Envoi impossible pour le moment. Ton client email va s’ouvrir en secours.
+              </p>
+            )}
+            <button className="btn btn--primary" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Envoi en cours…" : "Envoyer mes informations d’activation"} <Send size={16} />
             </button>
           </form>
         ) : (
           <p className="form-success">
-            Ton client email va s’ouvrir pour envoyer tes informations. Si rien ne se passe, écris-nous
-            directement à <a href={siteConfig.contactUrl}>{siteConfig.contactUrl.replace("mailto:", "")}</a>.
+            C’est envoyé ! Ton accès sera activé sous quelques heures. Une question en attendant ? Écris
+            à <a href={siteConfig.contactUrl}>{siteConfig.contactUrl.replace("mailto:", "")}</a>.
           </p>
         )}
       </section>

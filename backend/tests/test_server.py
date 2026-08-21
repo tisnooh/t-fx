@@ -22,3 +22,27 @@ def test_status_endpoint_requires_a_configured_database(monkeypatch):
         response = client.post("/api/status", json={"client_name": "landing-page"})
 
     assert response.status_code == 503
+
+
+def test_activation_endpoint_logs_when_telegram_is_not_configured(monkeypatch):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+
+    with TestClient(create_app()) as client:
+        response = client.post(
+            "/api/activation",
+            json={"tradingview_username": "t2o130", "email": "test@example.com"},
+        )
+
+    assert response.status_code == 202
+    assert response.json() == {"status": "logged", "telegram_sent": False}
+
+
+def test_activation_endpoint_rejects_invalid_email(monkeypatch):
+    with TestClient(create_app()) as client:
+        response = client.post(
+            "/api/activation",
+            json={"tradingview_username": "t2o130", "email": "not-an-email"},
+        )
+
+    assert response.status_code == 422

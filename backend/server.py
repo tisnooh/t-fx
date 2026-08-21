@@ -5,15 +5,24 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import AsyncIterator, List, Optional
 
+import httpx
 from dotenv import load_dotenv
 from fastapi import APIRouter, FastAPI, HTTPException, Request, status
 from motor.motor_asyncio import AsyncIOMotorClient
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from starlette.middleware.cors import CORSMiddleware
 
 
 load_dotenv()
 logger = logging.getLogger(__name__)
+
+
+class ActivationRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    tradingview_username: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+    telegram_username: Optional[str] = Field(default=None, max_length=100)
 
 
 class StatusCheck(BaseModel):
@@ -85,6 +94,34 @@ def create_app() -> FastAPI:
     async def get_status_checks(request: Request):
         checks = await database(request).status_checks.find({}, {"_id": 0}).to_list(1000)
         return checks
+
+    @api_router.post("/activation", status_code=status.HTTP_202_ACCEPTED)
+    async def submit_activation(payload: ActivationRequest):
+        bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
+        chat_id = os.getenv("TELEGRAM_CHAT_ID")
+        if not bot_token or not chat_id:
+            logger.warning("Telegram is not configured; activation request logged only: %s", payload)
+            return {"status": "logged", "telegram_sent": False}
+
+        text = (
+            "🔔 Nouvelle activation t_fx Pro\n\n"
+            f"TradingView : {payload.tradingview_username}\n"
+            f"Email : {payload.email}\n"
+            f"Telegram : {payload.telegram_username or 'non renseigné'}"
+        )
+        url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                response = await client.post(url, json={"chat_id": chat_id, "text": text})
+                response.raise_for_status()
+        except httpx.HTTPError as exc:
+            logger.error("Failed to send Telegram notification: %s", exc)
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Notification Telegram indisponible. Réessayez ou contactez le support.",
+            ) from exc
+
+        return {"status": "sent", "telegram_sent": True}
 
     app.include_router(api_router)
     app.add_middleware(
