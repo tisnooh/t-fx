@@ -4,7 +4,9 @@ import Logo from "@/components/tfx/Logo";
 import { siteConfig } from "@/lib/siteConfig";
 import { trackEvent } from "@/lib/analytics";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:8000";
+const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL || "";
+const SUPABASE_ANON_KEY = process.env.REACT_APP_SUPABASE_ANON_KEY || "";
+const ACTIVATION_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/activation` : "";
 
 export default function Activation() {
   const [form, setForm] = useState({ tradingview: "", email: "", telegram: "" });
@@ -31,9 +33,13 @@ export default function Activation() {
     setStatus("sending");
     trackEvent("activation_form_submitted");
     try {
-      const response = await fetch(`${BACKEND_URL}/api/activation`, {
+      if (!ACTIVATION_ENDPOINT) throw new Error("Activation endpoint not configured");
+      const response = await fetch(ACTIVATION_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(SUPABASE_ANON_KEY ? { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } : {}),
+        },
         body: JSON.stringify({
           tradingview_username: form.tradingview.trim(),
           email: form.email.trim(),
