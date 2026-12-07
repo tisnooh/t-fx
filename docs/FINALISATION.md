@@ -32,7 +32,7 @@ Ne jamais versionner `.env`, les jetons Telegram ou les clés privées. Les vari
 
 La connexion Stripe a demandé une réauthentification. Le connecteur Vercel ne renvoyait aucun projet et ses lectures directes renvoyaient 404. La CLI Vercel authentifiée localement a permis de retrouver le projet existant `t-fx` (`prj_wEIkxce6ZfVtGJRrndQGNZUzyUqI`) dans l’équipe `team_EP1KRypEAiUxMMuxztHACZDo`. Son adresse publique est `https://t-fx-zft4.vercel.app`.
 
-Les variables Supabase de production étaient présentes mais vides. Elles sont renseignées avec le projet T-FX et sa clé publique anon pour production et preview. Aucun secret serveur n’est ajouté au frontend.
+Les variables Supabase sont de type « sensitive » : Vercel masque leurs valeurs dans les exports locaux, ce qui ne permet pas de déduire qu’elles étaient vides. Elles ont été renseignées avec le projet T-FX et sa clé publique anon pour production et preview. La vérification finale porte sur le build déployé, sans afficher la clé. Aucun secret serveur n’est ajouté au frontend.
 
 Le projet Supabase T-FX a été retrouvé : `qxzvjqqqpklwenmkewkp`. La fonction `activation` corrigée est déployée en version 2. Sa configuration JWT antérieure est conservée. Les vérifications distantes OPTIONS (200) et requêtes invalides (422) passent sans envoyer de message Telegram. L’envoi réel d’une notification n’a pas été vérifié.
 
