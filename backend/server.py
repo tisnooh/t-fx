@@ -18,10 +18,10 @@ logger = logging.getLogger(__name__)
 
 
 class ActivationRequest(BaseModel):
-    model_config = ConfigDict(extra="ignore")
+    model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
 
     tradingview_username: str = Field(min_length=1, max_length=100)
-    email: EmailStr
+    email: EmailStr = Field(max_length=254)
     telegram_username: Optional[str] = Field(default=None, max_length=100)
 
 
@@ -100,8 +100,8 @@ def create_app() -> FastAPI:
         bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
         chat_id = os.getenv("TELEGRAM_CHAT_ID")
         if not bot_token or not chat_id:
-            logger.warning("Telegram is not configured; activation request logged only: %s", payload)
-            return {"status": "logged", "telegram_sent": False}
+            logger.warning("Telegram notification is not configured")
+            raise HTTPException(status_code=503, detail="Activation indisponible. Contactez le support.")
 
         text = (
             "🔔 Nouvelle activation t_fx Pro\n\n"
@@ -114,8 +114,10 @@ def create_app() -> FastAPI:
             async with httpx.AsyncClient(timeout=10) as client:
                 response = await client.post(url, json={"chat_id": chat_id, "text": text})
                 response.raise_for_status()
-        except httpx.HTTPError as exc:
-            logger.error("Failed to send Telegram notification: %s", exc)
+                if response.json().get("ok") is not True:
+                    raise ValueError("Telegram rejected notification")
+        except (httpx.HTTPError, ValueError, AttributeError) as exc:
+            logger.error("Failed to send Telegram notification")
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
                 detail="Notification Telegram indisponible. Réessayez ou contactez le support.",

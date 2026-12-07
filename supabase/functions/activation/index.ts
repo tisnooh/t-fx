@@ -39,15 +39,21 @@ Deno.serve(async (req: Request) => {
     });
   }
 
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return new Response(JSON.stringify({ error: "Invalid request body" }), {
+      status: 422, headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+    });
+  }
+
   const tradingviewUsername = typeof payload.tradingview_username === "string"
     ? payload.tradingview_username.trim()
     : "";
-  const email = payload.email;
+  const email = typeof payload.email === "string" ? payload.email.trim() : payload.email;
   const telegramUsername = typeof payload.telegram_username === "string"
     ? payload.telegram_username.trim()
     : "";
 
-  if (!tradingviewUsername || !isValidEmail(email)) {
+  if (!tradingviewUsername || tradingviewUsername.length > 100 || !isValidEmail(email) || email.length > 254 || telegramUsername.length > 100 || (payload.telegram_username != null && typeof payload.telegram_username !== "string")) {
     return new Response(
       JSON.stringify({ error: "tradingview_username and a valid email are required" }),
       { status: 422, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } },
@@ -58,13 +64,9 @@ Deno.serve(async (req: Request) => {
   const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
 
   if (!botToken || !chatId) {
-    console.warn("Telegram is not configured; activation request logged only", {
-      tradingviewUsername,
-      email,
-      telegramUsername,
-    });
-    return new Response(JSON.stringify({ status: "logged", telegram_sent: false }), {
-      status: 202,
+    console.warn("Telegram notification is not configured");
+    return new Response(JSON.stringify({ error: "Activation indisponible. Contactez le support." }), {
+      status: 503,
       headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
     });
   }
@@ -77,18 +79,21 @@ Deno.serve(async (req: Request) => {
     `Telegram : ${telegramUsername || "non renseigné"}`,
   ].join("\n");
 
-  const telegramResponse = await fetch(
-    `https://api.telegram.org/bot${botToken}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text }),
-    },
-  );
-
-  if (!telegramResponse.ok) {
-    const detail = await telegramResponse.text();
-    console.error("Failed to send Telegram notification", detail);
+  try {
+    const telegramResponse = await fetch(
+      `https://api.telegram.org/bot${botToken}/sendMessage`,
+      {
+        method: "POST",
+        signal: AbortSignal.timeout(10000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text }),
+      },
+    );
+    if (!telegramResponse.ok || (await telegramResponse.json())?.ok !== true) {
+      throw new Error("Notification delivery failed");
+    }
+  } catch {
+    console.error("Failed to send Telegram notification");
     return new Response(
       JSON.stringify({ error: "Notification Telegram indisponible. Réessayez ou contactez le support." }),
       { status: 502, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } },

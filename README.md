@@ -1,5 +1,7 @@
 # t_fx
 
+Le bilan des vérifications et la procédure de mise en service sont dans [docs/FINALISATION.md](docs/FINALISATION.md).
+
 Landing page React pour une offre d'analyses SMC/ICT, complétée par une API FastAPI optionnelle pour les contrôles de statut.
 
 ## Démarrage

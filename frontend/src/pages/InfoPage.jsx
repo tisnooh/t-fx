@@ -121,23 +121,21 @@ export function InfoPage({ page }) {
 }
 
 export function ThankYouPage() {
-  return <main className="simple-page"><a href="/" className="simple-page__brand"><Logo size={28} /></a><section><CheckCircle2 size={34} className="simple-page__icon" /><span className="eyebrow">Confirmation</span><h1>Merci, votre demande a bien été prise en compte.</h1><p>Les étapes suivantes dépendent du parcours configuré par t_fx. Vérifiez votre messagerie et les informations communiquées lors de l’inscription.</p><a href="/" className="btn btn--primary">Revenir à l’accueil</a></section></main>;
+  return <main className="simple-page"><a href="/" className="simple-page__brand"><Logo size={28} /></a><section><CheckCircle2 size={34} className="simple-page__icon" /><span className="eyebrow">Prochaine étape</span><h1>Préparez votre demande d’accès.</h1><p>Si vous avez terminé votre paiement, transmettez votre pseudo TradingView et l’adresse email utilisée. L’équipe vérifiera le paiement avant d’activer manuellement votre accès. Cette page ne confirme pas un paiement.</p><a href="/activation" className="btn btn--primary">Demander mon activation</a><p><a href="/guide">Lire le guide de démarrage</a></p></section></main>;
 }
 
 export function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
-  const update = (name) => (event) => setForm({ ...form, [name]: event.target.value });
+  const [draft, setDraft] = useState("");
+  const update = (name) => (event) => { setForm({ ...form, [name]: event.target.value }); setDraft(""); };
   const submit = (event) => {
     event.preventDefault();
-    if (!form.name.trim() || !form.email.includes("@") || !form.message.trim()) { setError("Indiquez votre nom, une adresse email valide et votre message."); return; }
-    setError(""); setSent(true); trackEvent("contact_form_submitted");
-    if (siteConfig.contactUrl.startsWith("mailto:")) {
-      const subject = encodeURIComponent(`Question t_fx — ${form.name}`);
-      const body = encodeURIComponent(`${form.message}\n\nRéponse à : ${form.email}`);
-      window.location.assign(`${siteConfig.contactUrl}?subject=${subject}&body=${body}`);
-    }
+    if (!form.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) || !form.message.trim()) { setError("Indiquez votre nom, une adresse email valide et votre message."); return; }
+    if (!siteConfig.contactUrl.startsWith("mailto:")) { setError("Contactez directement le support depuis le lien ci-dessous."); return; }
+    const subject = encodeURIComponent(`Question t_fx — ${form.name.trim()}`);
+    const body = encodeURIComponent(`${form.message.trim()}\n\nRéponse à : ${form.email.trim()}`);
+    setError(""); setDraft(`${siteConfig.contactUrl}${siteConfig.contactUrl.includes("?") ? "&" : "?"}subject=${subject}&body=${body}`); trackEvent("contact_draft_prepared");
   };
-  return <main className="simple-page"><a href="/" className="simple-page__brand"><Logo size={28} /></a><section><a href="/" className="simple-page__back"><ArrowLeft size={16} />Retour à l’accueil</a><span className="eyebrow">Contact</span><h1>Une question avant de rejoindre t_fx Pro ?</h1><p>Ce formulaire ouvre votre client email lorsque l’adresse de contact est configurée. Aucun message n’est stocké par le site.</p><form className="contact-form" onSubmit={submit} noValidate><label>Nom<input value={form.name} onChange={update("name")} autoComplete="name" /></label><label>Email<input type="email" value={form.email} onChange={update("email")} autoComplete="email" /></label><label>Message<textarea value={form.message} onChange={update("message")} rows="5" /></label>{error && <p className="form-error" role="alert">{error}</p>}{sent && <p className="form-success">Votre client email va s’ouvrir si une adresse est configurée.</p>}<button className="btn btn--primary" type="submit">Envoyer ma question <Send size={16} /></button></form></section></main>;
+  return <main className="simple-page"><a href="/" className="simple-page__brand"><Logo size={28} /></a><section><a href="/" className="simple-page__back"><ArrowLeft size={16} />Retour à l’accueil</a><span className="eyebrow">Contact</span><h1>Une question avant de rejoindre t_fx Pro ?</h1><p>Préparez votre message ici, puis ouvrez votre messagerie pour l’envoyer. Aucun message n’est envoyé ni stocké par le site.</p><form className="contact-form" onSubmit={submit} noValidate><label>Nom<input required maxLength={100} value={form.name} onChange={update("name")} autoComplete="name" /></label><label>Email<input required maxLength={254} type="email" value={form.email} onChange={update("email")} autoComplete="email" /></label><label>Message<textarea required maxLength={3000} value={form.message} onChange={update("message")} rows="5" /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="btn btn--primary" type="submit">Préparer mon email <Send size={16} /></button>{draft && <div role="status"><p>Votre brouillon est prêt. Envoyez-le depuis votre messagerie après l’avoir vérifié.</p><a className="btn btn--secondary" href={draft}>Ouvrir ma messagerie</a></div>}</form><p><a href={siteConfig.contactUrl}>Contacter directement le support</a></p></section></main>;
 }

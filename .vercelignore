@@ -1,0 +1,13 @@
+.omx
+.npm-cache
+archives
+demo-video
+tfx-demo-video
+reference
+backend
+supabase
+docs
+frontend/node_modules
+frontend/build
+frontend/.env.local
+frontend/src/**/*.test.jsx

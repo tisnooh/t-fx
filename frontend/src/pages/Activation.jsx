@@ -25,7 +25,7 @@ export default function Activation() {
 
   const submit = async (event) => {
     event.preventDefault();
-    if (!form.tradingview.trim() || !form.email.includes("@")) {
+    if (!form.tradingview.trim() || form.tradingview.trim().length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) || form.email.trim().length > 254 || form.telegram.trim().length > 100) {
       setError("Indique ton pseudo TradingView exact et l’adresse email utilisée lors du paiement.");
       return;
     }
@@ -36,6 +36,7 @@ export default function Activation() {
       if (!ACTIVATION_ENDPOINT) throw new Error("Activation endpoint not configured");
       const response = await fetch(ACTIVATION_ENDPOINT, {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: {
           "Content-Type": "application/json",
           ...(SUPABASE_ANON_KEY ? { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } : {}),
@@ -47,10 +48,12 @@ export default function Activation() {
         }),
       });
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      const result = await response.json();
+      if (result?.telegram_sent !== true) throw new Error("Notification not delivered");
       setStatus("sent");
     } catch (err) {
       setStatus("error");
-      sendByEmailFallback();
+
     }
   };
 
@@ -59,41 +62,42 @@ export default function Activation() {
       <a href="/" className="simple-page__brand"><Logo size={28} /></a>
       <section>
         <a href="/" className="simple-page__back"><ArrowLeft size={16} />Retour à l’accueil</a>
-        <span className="eyebrow">Confirmation de paiement</span>
+        <span className="eyebrow">Demande d’activation</span>
         <CheckCircle2 size={34} className="simple-page__icon" />
-        <h1>Merci pour ton abonnement t_fx Pro !</h1>
+        <h1>Active ton accès t_fx Pro</h1>
         <p>
           L’indicateur t_fx Context est en accès sur invitation sur TradingView. Indique ton pseudo
           TradingView exact ci-dessous pour recevoir ton accès. L’activation est faite manuellement,
-          compte quelques heures.
+          après vérification de ton paiement. Ce formulaire ne confirme pas le paiement.
         </p>
         {status !== "sent" ? (
           <form className="contact-form" onSubmit={submit} noValidate>
             <label>
               Pseudo TradingView (exact)
-              <input value={form.tradingview} onChange={update("tradingview")} autoComplete="off" placeholder="ex: t2o130" />
+              <input value={form.tradingview} onChange={update("tradingview")} maxLength={100} required autoComplete="off" placeholder="ex: t2o130" />
             </label>
             <label>
               Email utilisé au paiement
-              <input type="email" value={form.email} onChange={update("email")} autoComplete="email" />
+              <input type="email" maxLength={254} required value={form.email} onChange={update("email")} autoComplete="email" />
             </label>
             <label>
               Pseudo Telegram <span>facultatif — pour l’accès au groupe Premium</span>
-              <input value={form.telegram} onChange={update("telegram")} autoComplete="off" placeholder="ex: @tonpseudo" />
+              <input value={form.telegram} onChange={update("telegram")} maxLength={100} autoComplete="off" placeholder="ex: @tonpseudo" />
             </label>
             {error && <p className="form-error" role="alert">{error}</p>}
             {status === "error" && (
               <p className="form-error" role="alert">
-                Envoi impossible pour le moment. Ton client email va s’ouvrir en secours.
+                Envoi impossible pour le moment. Réessaie ou utilise le bouton de contact ci-dessous.
               </p>
             )}
+            {status === "error" && <button className="btn btn--secondary" type="button" onClick={siteConfig.contactUrl.startsWith("mailto:") ? sendByEmailFallback : () => window.location.assign(siteConfig.contactUrl)}>Contacter le support</button>}
             <button className="btn btn--primary" type="submit" disabled={status === "sending"}>
               {status === "sending" ? "Envoi en cours…" : "Envoyer mes informations d’activation"} <Send size={16} />
             </button>
           </form>
         ) : (
           <p className="form-success">
-            C’est envoyé ! Ton accès sera activé sous quelques heures. Une question en attendant ? Écris
+            Ta demande a été transmise ! Ton accès sera activé manuellement après vérification du paiement. Une question en attendant ? Écris
             à <a href={siteConfig.contactUrl}>{siteConfig.contactUrl.replace("mailto:", "")}</a>.
           </p>
         )}
