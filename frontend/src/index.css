@@ -212,7 +212,9 @@ code, .mono {
 .onboarding-preview b { display:block; margin-top:4px; color:#e3ecff; font:500 12px 'JetBrains Mono',monospace; }
 .simple-page { min-height:100vh; padding:28px; background:radial-gradient(circle at 90% 0,rgba(59,130,246,.16),transparent 32%),#030712; color:#f8faff; }
 .simple-page__brand { display:inline-flex; }.simple-page section { max-width:680px; padding:110px 0; margin:0 auto; }
-.simple-page__back { display:inline-flex; align-items:center; gap:7px; margin-bottom:65px; color:#92b8ff; text-decoration:none; font-size:14px; }
+.simple-page__back { display:flex; width:fit-content; align-items:center; gap:7px; margin-bottom:65px; color:#92b8ff; text-decoration:none; font-size:14px; }
+.simple-page section>.eyebrow { display:block; margin-bottom:24px; line-height:1.6; overflow-wrap:anywhere; }
+.simple-page section>.simple-page__icon { display:block; margin-bottom:20px; }
 .simple-page h1 { margin:16px 0; font-size:clamp(40px,6vw,66px); line-height:1; letter-spacing:-.06em; }
 .simple-page p { color:#aab7cf; font-size:17px; line-height:1.75; }.simple-page .btn { margin-top:22px; }.simple-page__icon { color:#5f9bff; margin-bottom:20px; }
 .contact-form { display:grid; gap:16px; margin-top:30px; }.contact-form label { display:grid; gap:8px; color:#dbe7fc; font-size:14px; }

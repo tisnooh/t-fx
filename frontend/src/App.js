@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Landing from "@/pages/Landing";
 import Activation from "@/pages/Activation";
 import Guide from "@/pages/Guide";
+import Subscription from "@/pages/Subscription";
 import { ContactPage, InfoPage, ThankYouPage } from "@/pages/InfoPage";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
           <Route path="/thank-you" element={<ThankYouPage />} />
           <Route path="/activation" element={<Activation />} />
           <Route path="/guide" element={<Guide />} />
+          <Route path="/subscription" element={<Subscription />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/legal-notice" element={<InfoPage page="legal-notice" />} />
           <Route path="/terms" element={<InfoPage page="terms" />} />

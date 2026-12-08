@@ -1,5 +1,7 @@
 # T-FX — vérification avant mise en service
 
+La passe de lancement suivante est suivie dans [LAUNCH_CHECKS.md](LAUNCH_CHECKS.md). La [revue des dépendances](DEPENDENCY_REVIEW.md) actualise l’audit ci-dessous : 24 alertes restent dans le verrouillage, dont aucune critique, après les correctifs supplémentaires.
+
 Le statut de l’éditeur et les informations légales sont différés à la demande du responsable. Les documents restent préparatoires. Le lien Stripe livré dans `.env.example` est un lien de test.
 
 ## Installation et vérification

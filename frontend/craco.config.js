@@ -2,6 +2,13 @@
 const path = require("path");
 require("dotenv").config();
 
+// Jest 27 does not resolve React Router's conditional subpath exports.
+const routerPackagePath = require.resolve('react-router/package.json');
+const routerDomCommonJs = path.resolve(
+  path.dirname(routerPackagePath),
+  require(routerPackagePath).exports['./dom'].node.default,
+);
+
 // Check if we're in development/preview mode (not production build)
 // Craco sets NODE_ENV=development for start, NODE_ENV=production for build
 const isDevServer = process.env.NODE_ENV !== "production";
@@ -25,7 +32,10 @@ if (config.enableHealthCheck) {
 let webpackConfig = {
   jest: {
     configure: {
-      moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
+      moduleNameMapper: {
+        '^@/(.*)$': '<rootDir>/src/$1',
+        '^react-router/dom$': routerDomCommonJs,
+      },
     },
   },
   eslint: {
